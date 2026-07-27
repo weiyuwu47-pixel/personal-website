@@ -1,0 +1,69 @@
+name: Deploy to Tencent COS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Build and deploy website
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+
+      - name: Verify deployment assets
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          test -f dist/Yvonne-Xiao-Resume.pdf
+          test -f dist/yvonne-xiao-avatar.jpg
+
+      - name: Install COSCLI
+        env:
+          COSCLI_SHA256: 7165f2ae16c5f7ac495864c963ca574a76e04ec72680d7bc8a8eee3234d8cf91
+        run: |
+          set -euo pipefail
+          COSCLI_PATH="$RUNNER_TEMP/coscli"
+          curl --fail --location --silent --show-error \
+            https://cosbrowser.cloud.tencent.com/software/coscli/coscli-linux-amd64 \
+            --output "$COSCLI_PATH"
+          echo "$COSCLI_SHA256  $COSCLI_PATH" | sha256sum --check --status
+          chmod 755 "$COSCLI_PATH"
+          "$COSCLI_PATH" --version
+
+      - name: Sync website to Tencent COS
+        env:
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/coscli" sync "$GITHUB_WORKSPACE/dist/" "cos://yvonne-1458996122/" \
+            --recursive \
+            --delete \
+            --force \
+            --endpoint "cos.ap-singapore.myqcloud.com" \
+            --protocol https \
+            --secret-id "$TENCENT_SECRET_ID" \
+            --secret-key "$TENCENT_SECRET_KEY" \
+            --init-skip \
+            --disable-log \
+            --fail-output=false
