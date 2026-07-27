@@ -1,0 +1,306 @@
+import { useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import './styles.css'
+
+const experiences = [
+  {
+    period: '2026.04 — 至今',
+    kind: 'AI PRODUCT + MEDIA',
+    title: 'AI 产品相关经历 + 自媒体',
+    role: '0G Labs Developer Ecosystem · Loqua Product',
+    description: '从开发者视角体验 0G Labs 的 Storage、Compute、Chain 等核心模块，推进 Demo 开发、演示与迭代；同时为 Loqua 梳理 Agent-to-Agent 通信产品的定位与用户流程。持续通过 X 和小红书公开分享 AI Infra、AI Agent、Web3 的学习与实践。',
+    highlights: ['Demo 开发与演示', '产品定位与用户流程', 'Build in Public', '近 1000 位技术兴趣用户关注'],
+  },
+  {
+    period: '2024.04 — 2026.06',
+    kind: 'OVERSEAS BUSINESS',
+    title: '海外业务总负责人',
+    role: '合肥敏晶电子有限公司',
+    description: '从零搭建工厂外贸业务，以独立站 SEO 为主、社媒运营为辅开展增长；协调市场、生产、研发、行政等部门，串联官网建设、客户沟通、打样、订单交付和售后等全流程。',
+    highlights: ['海外 B 端客户开发', '独立站 SEO', '跨部门协同', '可复用工作流沉淀'],
+  },
+  {
+    period: '2023.07 — 2024.04',
+    kind: 'FINTECH PRODUCT',
+    title: '产品经理（金融科技产品）',
+    role: '中科美络',
+    description: '负责安徽农业融资担保系统迭代，将复杂的融资担保业务规则转化为产品需求、功能设计与交互逻辑；参与融资担保、科创金融等方向的规划、研究与产品方案输出。',
+    highlights: ['需求分析与产品方案', '业务规则产品化', '研发测试协同', '需求响应及时率 100%'],
+  },
+  {
+    period: '2022 年底 / 2023 年底',
+    kind: 'ENGINEERING INTERN',
+    title: '软件开发实习生',
+    role: '合肥湛达智能科技 · 上海龙旗科技有限公司',
+    description: '寒假期间参与软件开发实践，建立工程协作与技术落地的基础经验。',
+    highlights: ['软件开发实践', '工程协作', '技术基础'],
+  },
+  {
+    period: '2019.09 — 2023.06',
+    kind: 'EDUCATION',
+    title: '东北林业大学',
+    role: '计算机科学与技术 · 本科',
+    description: '大四赴新西兰奥克兰大学交流学习。',
+    highlights: ['计算机科学与技术', '奥克兰大学交流学习'],
+  },
+]
+
+const projects = [
+  {
+    title: '芙副官',
+    type: 'AI AGENT / WEB3',
+    description: '基于 Injective 区块链技术锚定并验证 AI Agent 的决策过程，探索「金融 Agent 决策验证层」。从项目叙事、PRD 到原型与 Demo 独立推进，并通过公开反馈持续迭代。',
+    href: 'https://github.com/weiyuwu47-pixel',
+    linkLabel: '查看 GitHub',
+  },
+]
+
+const coreCapabilities = [
+  {
+    symbol: '◇',
+    title: '产品',
+    english: 'Product',
+    description: '把握业务需求与用户价值，设计可验证、可落地的产品方案。',
+    skills: ['用户调研与需求分析', '产品设计与原型规划', '跨部门协作推进', '数据驱动迭代'],
+  },
+  {
+    symbol: '✎',
+    title: '内容',
+    english: 'Content',
+    description: '把复杂技术讲清楚，让更多人理解并产生兴趣。',
+    skills: ['科普内容撰写', '口播视频录制和简单剪辑', '平台流量逻辑', '英文演讲'],
+  },
+  {
+    symbol: '</>',
+    title: '技术',
+    english: 'Tech',
+    description: '具备足够的技术理解能力，能够理解 AI 技术边界、参与技术方案讨论。',
+    skills: ['传统软件开发背景', '基础的 AI Agent 开发', '结构化 Vibe Coding'],
+  },
+]
+
+const socialPlatforms = [
+  {
+    key: 'x',
+    platform: 'X / Twitter',
+    handle: '@YvonneXiaoyu',
+    description: '分享 AI / Web3 / 求职记录与 Build in Public 内容',
+    tags: ['技术内容', '项目记录', '职业成长'],
+    href: 'https://x.com/YvonneXiaoyu',
+    visualLabel: '𝕏',
+  },
+  {
+    key: 'xiaohongshu',
+    platform: '小红书',
+    handle: '肖雨（沉迷 vibe coding 版）',
+    description: '发布技术内容、项目记录与职业成长分享',
+    tags: ['技术内容', '项目记录', '职业成长', '生活日常'],
+    href: 'https://xhslink.cn/m/4kQXDoukkpi',
+    visualLabel: '小红书',
+  },
+]
+
+function ArrowUpRight({ className = '' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 18 18 6M9 6h9v9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+function MenuIcon({ open }) {
+  return open ? (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+  ) : (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+  )
+}
+
+function SectionHeading({ eyebrow, title, body, index }) {
+  return (
+    <div className="section-heading">
+      <div className="section-index">{index}</div>
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2>{title}</h2>
+        {body && <p className="section-intro">{body}</p>}
+      </div>
+    </div>
+  )
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const navItems = [
+    ['简介', '#about'],
+    ['经历', '#experience'],
+    ['作品', '#work'],
+  ]
+
+  const closeMenu = () => setMenuOpen(false)
+
+  return (
+    <div className="site-shell">
+      <header className="topbar">
+        <nav className="nav-wrap" aria-label="主导航">
+          <a className="wordmark" href="#top" onClick={closeMenu} aria-label="回到顶部">
+            <span className="wordmark-mark">YX</span>
+            <span>Yvonne Xiao</span>
+          </a>
+
+          <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen(!menuOpen)}>
+            <span className="sr-only">{menuOpen ? '关闭' : '打开'}导航</span>
+            <MenuIcon open={menuOpen} />
+          </button>
+
+          <div id="nav-links" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
+            {navItems.map(([label, href]) => <a href={href} onClick={closeMenu} key={href}>{label}</a>)}
+            <a className="nav-resume" href="/Yvonne-Xiao-Resume.pdf" download onClick={closeMenu}>
+              简历 <ArrowUpRight />
+            </a>
+          </div>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="hero-glow hero-glow-one" />
+          <div className="hero-glow hero-glow-two" />
+          <div className="grid-pattern" />
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <div className="availability"><span /> OPEN TO CONNECTIONS · 2026</div>
+              <p className="hero-kicker">你好，我是</p>
+              <h1 id="hero-title"><span>肖雨</span><em>Yvonne Xiao</em></h1>
+              <p className="hero-lede">一个会做内容的产品经理</p>
+              <p className="hero-description">我相信产品不是做出来就结束，而是在用户反馈中不断打磨出来的。因此我习惯 Build in Public，通过公开分享和真实反馈持续优化方向。</p>
+              <div className="hero-actions">
+                <a className="button button-primary" href="#work">查看作品 <ArrowUpRight /></a>
+                <a className="button button-quiet" href="/Yvonne-Xiao-Resume.pdf" download>下载 PDF 简历 <span className="download-arrow">↓</span></a>
+              </div>
+            </div>
+            <div className="portrait-panel" aria-label="肖雨个人头像">
+              <div className="portrait-orbit orbit-one" />
+              <div className="portrait-orbit orbit-two" />
+              <div className="portrait-card">
+                <div className="portrait-topline"><span>PERSONAL / 01</span><span>SHANGHAI</span></div>
+                <img className="portrait-image" src="/yvonne-xiao-avatar.jpg" alt="肖雨的古风人物头像" />
+                <div className="portrait-caption"><span>Content-led</span><span>Product-minded</span></div>
+              </div>
+              <p className="portrait-note">BUILDING AT<br /><strong>THE HUMAN EDGE</strong></p>
+            </div>
+          </div>
+          <a className="scroll-cue" href="#about" aria-label="滚动到简介"><span>SCROLL TO DISCOVER</span><i /></a>
+        </section>
+
+        <section id="about" className="section about-section">
+          <div className="container">
+            <SectionHeading index="01" eyebrow="CORE CAPABILITIES / 能力矩阵" title="以产品思维为核心" body="连接用户需求、技术能力与内容表达，推动产品从想法走向落地。" />
+            <div className="about-capability-grid">
+              {coreCapabilities.map((capability) => (
+                <article className="capability-card" key={capability.title}>
+                  <div className={`capability-icon capability-icon-${capability.title === '技术' ? 'code' : 'default'}`}>{capability.symbol}</div>
+                  <div className="capability-copy">
+                    <h3>{capability.title} <span>{capability.english}</span></h3>
+                    <p>{capability.description}</p>
+                  </div>
+                  <ul className="capability-skills">
+                    {capability.skills.map((skill) => <li key={skill}>{skill}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+            <section className="social-showcase" aria-labelledby="social-title">
+              <div className="social-showcase-heading">
+                <div><span aria-hidden="true" /> <h3 id="social-title">社交媒体展示</h3></div>
+                <p>Build in Public</p>
+              </div>
+              <div className="social-grid">
+                {socialPlatforms.map((platform) => (
+                  <article className={`social-card social-card-${platform.key}`} key={platform.key}>
+                    <div className="social-visual" aria-hidden="true">
+                      <span className="social-visual-mark">{platform.visualLabel}</span>
+                      <i className="social-visual-line social-visual-line-one" />
+                      <i className="social-visual-line social-visual-line-two" />
+                      <div className="social-visual-post"><b /><span /><span /></div>
+                    </div>
+                    <div className="social-copy">
+                      <p className="social-platform">{platform.platform}</p>
+                      <h4>{platform.handle}</h4>
+                      <p className="social-description">{platform.description}</p>
+                      <div className="social-tags">{platform.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                      <a href={platform.href} target="_blank" rel="noreferrer" className="social-link">查看主页 <ArrowUpRight /></a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section id="experience" className="section experience-section">
+          <div className="container">
+            <SectionHeading index="02" eyebrow="PATH / 经历" title="在实践中，持续校准方向。" body="从技术与金融科技产品，到海外业务与 AI 产品实践；每段经历都让我更靠近产品被看见、被理解、被持续验证的过程。" />
+            <div className="timeline" aria-label="工作和教育经历">
+              {experiences.map((item, index) => (
+                <article className="timeline-item" key={item.kind}>
+                  <div className="timeline-meta"><span className="timeline-dot" /><span className="timeline-period">{item.period}</span></div>
+                  <div className="timeline-card">
+                    <div className="timeline-card-top"><span className="pill">{item.kind}</span><span className="timeline-number">0{index + 1}</span></div>
+                    <h3>{item.title}</h3>
+                    <p className="timeline-role">{item.role}</p>
+                    <p className="timeline-description">{item.description}</p>
+                    <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="section work-section">
+          <div className="container">
+            <SectionHeading index="03" eyebrow="SELECTED / 作品" title="正在形成中的实践。" body="从产品叙事到可演示的原型，把想法放进真实反馈里，才知道它是否值得继续向前。" />
+            <div className="work-grid">
+              {projects.map((project, index) => (
+                <article className="project-card" key={project.title}>
+                  <div className="project-card-top"><span className="pill">{project.type}</span><span className="project-index">0{index + 1} —</span></div>
+                  <div className="project-empty-symbol"><span>✦</span></div>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <a href={project.href} target="_blank" rel="noreferrer" className="project-link">{project.linkLabel} <ArrowUpRight /></a>
+                </article>
+              ))}
+              <aside className="work-aside">
+                <p className="aside-label">EXPLORING</p>
+                <ul>
+                  <li><span>AI Agent</span><i /></li>
+                  <li><span>Web3</span><i /></li>
+                  <li><span>Build in Public</span><i /></li>
+                  <li><span>AI Native</span><i /></li>
+                </ul>
+                <p className="aside-note">好的项目，不止有功能，也有被人理解与使用的理由。</p>
+              </aside>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section">
+          <div className="container contact-card">
+            <div className="contact-orbit" />
+            <p className="eyebrow">START A CONVERSATION</p>
+            <h2>如果你也在做<br /><span>值得被讲述的产品。</span></h2>
+            <a className="button button-primary" href="mailto:weiyuwu47@gmail.com">Say hello <ArrowUpRight /></a>
+            <p className="contact-detail"><a href="mailto:weiyuwu47@gmail.com">weiyuwu47@gmail.com</a><span>·</span><a href="https://x.com/YvonneXiaoyu" target="_blank" rel="noreferrer">X @YvonneXiaoyu</a><span>·</span><a href="https://xhslink.cn/m/4kQXDoukkpi" target="_blank" rel="noreferrer">小红书</a></p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <div className="container footer-inner"><span>© {new Date().getFullYear()} Yvonne Xiao</span><span>Built with intent &amp; curiosity.</span><a href="#top">Back to top ↑</a></div>
+      </footer>
+    </div>
+  )
+}
+
+createRoot(document.getElementById('root')).render(<App />)
