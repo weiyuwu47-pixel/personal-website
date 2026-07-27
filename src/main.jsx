@@ -16,15 +16,25 @@ const experiences = [
     kind: 'OVERSEAS BUSINESS',
     title: '海外业务总负责人',
     role: '合肥敏晶电子有限公司',
-    description: '从零搭建工厂外贸业务，以独立站 SEO 为主、社媒运营为辅开展增长；协调市场、生产、研发、行政等部门，串联官网建设、客户沟通、打样、订单交付和售后等全流程。',
-    highlights: ['海外 B 端客户开发', '独立站 SEO', '跨部门协同', '可复用工作流沉淀'],
+    details: [
+      '业务负责人：完全负责工厂外贸业务的建设。经过研究电子元件的产品特点，选择独立站 SEO 为主、社媒运营为辅的增长方式。',
+      '跨部门协调：协调市场、生产、研发、行政等部门。推动公司官网建设、社媒内容发布、询盘对接、海外客户来访接待、需求沟通和打样、订单交付、售后服务等外贸全流程高效衔接。',
+      '流程沉淀：亲身实践 SEO 运营、社媒内容运营、海外客户对接等流程，沉淀出可复用的工作流。',
+    ],
+    result: '任职期间内从零开发了多名海外 B 端客户。搭建的渠道在离职之后依然有询盘，由团队成员接手运营。',
+    highlights: ['0到1业务搭建', '跨部门协同', '可复用工作流沉淀'],
   },
   {
     period: '2023.07 — 2024.04',
     kind: 'FINTECH PRODUCT',
     title: '产品经理（金融科技产品）',
     role: '中科美络',
-    description: '负责安徽农业融资担保系统迭代，将复杂的融资担保业务规则转化为产品需求、功能设计与交互逻辑；参与融资担保、科创金融等方向的规划、研究与产品方案输出。',
+    details: [
+      '负责安徽农业融资担保系统的产品迭代，深入调研融资担保业务流程与用户需求，将复杂业务规则转化为产品需求、功能设计及交互逻辑，推动产品持续优化。',
+      '参与融资担保、科创金融等业务方向的产品规划，开展行业研究与竞品分析，输出需求分析文档、产品方案及市场洞察。',
+      '协调业务、研发、测试等团队推进需求落地，负责需求澄清、开发跟进、测试验收与上线反馈闭环，确保产品功能按计划交付。',
+      '负责周期内需求响应及时率 100%，项目交付符合预期。',
+    ],
     highlights: ['需求分析与产品方案', '业务规则产品化', '研发测试协同', '需求响应及时率 100%'],
   },
   {
@@ -32,7 +42,7 @@ const experiences = [
     kind: 'ENGINEERING INTERN',
     title: '软件开发实习生',
     role: '合肥湛达智能科技 · 上海龙旗科技有限公司',
-    description: '寒假期间参与软件开发实践，建立工程协作与技术落地的基础经验。',
+    description: '大学期间两段软件开发实习，建立工程协作基础经验。',
     highlights: ['软件开发实践', '工程协作', '技术基础'],
   },
   {
@@ -41,7 +51,7 @@ const experiences = [
     title: '东北林业大学',
     role: '计算机科学与技术 · 本科',
     description: '大四赴新西兰奥克兰大学交流学习。',
-    highlights: ['计算机科学与技术', '奥克兰大学交流学习'],
+    highlights: ['计算机科学与技术', '留学经历'],
   },
 ]
 
@@ -67,7 +77,7 @@ const coreCapabilities = [
     symbol: '✎',
     title: '内容',
     english: 'Content',
-    description: '把复杂技术讲清楚，让更多人理解并产生兴趣。',
+    description: '通过 Build in Public，随时获得反馈，快速迭代产品，也迭代自己。',
     skills: ['科普内容撰写', '口播视频录制和简单剪辑', '平台流量逻辑', '英文演讲'],
   },
   {
@@ -131,6 +141,7 @@ function SectionHeading({ eyebrow, title, body, index }) {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [departureModalOpen, setDepartureModalOpen] = useState(false)
   const navItems = [
     ['简介', '#about'],
     ['经历', '#experience'],
@@ -138,6 +149,7 @@ function App() {
   ]
 
   const closeMenu = () => setMenuOpen(false)
+  const closeDepartureModal = () => setDepartureModalOpen(false)
 
   return (
     <div className="site-shell">
@@ -246,11 +258,22 @@ function App() {
                 <article className="timeline-item" key={item.kind}>
                   <div className="timeline-meta"><span className="timeline-dot" /><span className="timeline-period">{item.period}</span></div>
                   <div className="timeline-card">
-                    <div className="timeline-card-top"><span className="pill">{item.kind}</span><span className="timeline-number">0{index + 1}</span></div>
+                    <div className="timeline-card-top">
+                      <span className="pill">{item.kind}</span>
+                      <div className="timeline-card-actions">
+                        {item.kind === 'OVERSEAS BUSINESS' && <button className="timeline-note-trigger" type="button" onClick={() => setDepartureModalOpen(true)}>为什么离开？</button>}
+                        <span className="timeline-number">0{index + 1}</span>
+                      </div>
+                    </div>
                     <h3>{item.title}</h3>
                     <p className="timeline-role">{item.role}</p>
-                    <p className="timeline-description">{item.description}</p>
-                    <ul>{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
+                    {item.details ? (
+                      <>
+                        <ul className="timeline-details">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                        {item.result && <p className="timeline-result"><strong>成果：</strong>{item.result}</p>}
+                      </>
+                    ) : <p className="timeline-description">{item.description}</p>}
+                    <ul className="timeline-highlights">{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
                   </div>
                 </article>
               ))}
@@ -295,6 +318,22 @@ function App() {
           </div>
         </section>
       </main>
+
+      {departureModalOpen && (
+        <div className="modal-backdrop" role="presentation" onClick={closeDepartureModal}>
+          <section className="departure-modal" role="dialog" aria-modal="true" aria-labelledby="departure-title" onClick={(event) => event.stopPropagation()}>
+            <button className="modal-close" type="button" onClick={closeDepartureModal} aria-label="关闭弹窗">×</button>
+            <p className="eyebrow">A NOTE ON MY PATH</p>
+            <h2 id="departure-title">为什么离开？</h2>
+            <div className="departure-modal-copy">
+              <p>最开始是亲戚邀请：“你留过学的能不能帮我把工厂外贸业务做起来”。我很渴望有机会能完全主导一件事，欣然答应。</p>
+              <p>我来这工厂之前就知道这是我职业生涯的插曲，不是长期发展方向，从没想过在这久留。</p>
+              <p>在从 0 到 1 把业务跑起来之后就功成身退，全职学习 AI。亲戚和家人也很支持我的发展。</p>
+            </div>
+            <button className="button button-primary modal-confirm" type="button" onClick={closeDepartureModal}>知道了</button>
+          </section>
+        </div>
+      )}
 
       <footer className="footer">
         <div className="container footer-inner"><span>© {new Date().getFullYear()} Yvonne Xiao</span><span>Built with intent &amp; curiosity.</span><a href="#top">Back to top ↑</a></div>
