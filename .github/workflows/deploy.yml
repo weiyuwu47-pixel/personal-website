@@ -56,7 +56,13 @@ jobs:
           TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
         run: |
           set -euo pipefail
-          "$RUNNER_TEMP/coscli" sync "$GITHUB_WORKSPACE/dist/" "cos://yvonne-1458996122/" \
+          if [ -z "${TENCENT_SECRET_ID:-}" ] || [ -z "${TENCENT_SECRET_KEY:-}" ]; then
+            echo "::error::TENCENT_SECRET_ID or TENCENT_SECRET_KEY is not available to this workflow."
+            exit 1
+          fi
+
+          ERROR_LOG_DIR="$RUNNER_TEMP/coscli-errors"
+          if ! "$RUNNER_TEMP/coscli" sync "$GITHUB_WORKSPACE/dist/" "cos://yvonne-1458996122/" \
             --recursive \
             --delete \
             --force \
@@ -66,4 +72,8 @@ jobs:
             --secret-key "$TENCENT_SECRET_KEY" \
             --init-skip \
             --disable-log \
-            --fail-output=false
+            --fail-output-path "$ERROR_LOG_DIR"; then
+            echo "::error::COS sync failed. Printing COSCLI error details (without credentials)."
+            find "$ERROR_LOG_DIR" -type f -maxdepth 2 -exec sh -c 'echo "--- $1"; sed -n "1,160p" "$1"' sh {} \; 2>/dev/null || true
+            exit 1
+          fi
