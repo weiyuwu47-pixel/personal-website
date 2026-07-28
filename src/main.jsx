@@ -61,10 +61,34 @@ const experiences = [
 const projects = [
   {
     title: '芙副官',
-    type: 'AI AGENT / WEB3',
-    description: '基于 Injective 区块链技术锚定并验证 AI Agent 的决策过程，探索「金融 Agent 决策验证层」。从项目叙事、PRD 到原型与 Demo 独立推进，并通过公开反馈持续迭代。',
-    href: 'https://github.com/weiyuwu47-pixel',
-    linkLabel: '查看 GitHub',
+    type: 'AI Agent 基础设施类',
+    description: '引用 Injective 区块链技术来锚定和验证 AI Agent 的决策过程，探索「金融 Agent 决策验证层」。',
+    period: '2026.04 — 2026.06',
+    status: 'Demo 可演示 · 持续迭代中',
+    contributions: [
+      {
+        icon: '◎',
+        title: '需求的发现与验证：',
+        text: '从个人经历中识别出“认可 AI 交易 Agent 的分析能力，但因 AI 决策过程不透明，不敢真正用 AI 辅助交易”的需求痛点；通过在 X 发布观点并收集讨论反馈，验证该痛点在目标用户中具有共性。',
+      },
+      {
+        icon: '⌘',
+        title: '设计产品：',
+        text: '完成 MVP 范围规划并设计端到端流程：用户输入自然语言交易策略，Agent 读取行情数据并生成买／卖／不动建议，同时记录关键决策过程并通过 Injective 链上技术进行锚定，支持后续验证。',
+      },
+      {
+        icon: '</>',
+        title: '原型落地：',
+        text: '采用结构化 Vibe Coding 工作流，通过 plan.md、spec.md、任务拆解与规格自测推进原型开发、功能调试和 Demo 闭环，实现从产品概念到可运行原型的独立落地。',
+      },
+      {
+        icon: '◌',
+        text: '通过 Build in public，在小红书和 X 收集反馈，确定迭代方向。该项目在小红书和 X 有自然传播。',
+      },
+    ],
+    tags: ['AI Agent', '区块链存证', '产品 0–1', 'MVP 拆解', '快速原型', '用户反馈'],
+    githubHref: 'https://github.com/weiyuwu47-pixel/AgentProof-Trading-Guardian-injective',
+    demoHref: 'https://agent-proof-trading-guardian-inject.vercel.app/',
   },
 ]
 
@@ -290,27 +314,60 @@ function App() {
 
         <section id="work" className="section work-section">
           <div className="container">
-            <SectionHeading index="03" eyebrow="SELECTED / 作品" title="正在形成中的实践。" body="从产品叙事到可演示的原型，把想法放进真实反馈里，才知道它是否值得继续向前。" />
-            <div className="work-grid">
-              {projects.map((project, index) => (
-                <article className="project-card" key={project.title}>
-                  <div className="project-card-top"><span className="pill">{project.type}</span><span className="project-index">0{index + 1} —</span></div>
-                  <div className="project-empty-symbol"><span>✦</span></div>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <a href={project.href} target="_blank" rel="noreferrer" className="project-link">{project.linkLabel} <ArrowUpRight /></a>
+            <SectionHeading index="03" eyebrow="SELECTED / 作品" title="我的项目" />
+            <div className="project-showcase">
+              {projects.map((project) => (
+                <article className="project-showcase-card" key={project.title}>
+                  <section className="project-overview" aria-labelledby={`project-title-${project.title}`}>
+                    <div className="project-identity">
+                      <div className="project-mark" aria-hidden="true">✦</div>
+                      <div>
+                        <div className="project-title-line">
+                          <h3 id={`project-title-${project.title}`}>{project.title}</h3>
+                          <span className="project-type">{project.type}</span>
+                        </div>
+                        <p className="project-summary">{project.description}</p>
+                      </div>
+                    </div>
+                    <dl className="project-meta-list">
+                      <div>
+                        <dt><span className="project-meta-icon" aria-hidden="true">□</span>时间</dt>
+                        <dd>{project.period}</dd>
+                      </div>
+                      <div>
+                        <dt><span className="project-meta-icon" aria-hidden="true">↗</span>项目状态</dt>
+                        <dd>{project.status}</dd>
+                      </div>
+                    </dl>
+                  </section>
+
+                  <section className="project-contributions" aria-labelledby={`project-process-${project.title}`}>
+                    <h4 id={`project-process-${project.title}`}>项目过程与贡献</h4>
+                    <ol>
+                      {project.contributions.map((contribution, contributionIndex) => (
+                        <li className={contribution.title ? '' : 'project-contribution-plain'} key={`${project.title}-${contributionIndex}`}>
+                          <span className="contribution-icon" aria-hidden="true">{contribution.icon}</span>
+                          <p>{contribution.title && <strong>{contribution.title}</strong>}{contribution.text}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+
+                  <aside className="project-resources" aria-label={`${project.title}项目资源`}>
+                    <section className="project-tags" aria-labelledby={`project-tags-${project.title}`}>
+                      <h4 id={`project-tags-${project.title}`}>关键标签</h4>
+                      <div>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+                    </section>
+                    <section className="project-links" aria-labelledby={`project-links-${project.title}`}>
+                      <h4 id={`project-links-${project.title}`}>项目链接</h4>
+                      <a href={project.githubHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">GH</span>查看 GitHub 仓库 <ArrowUpRight /></a>
+                      <a href={project.demoHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">↗</span>项目 Demo 演示 <ArrowUpRight /></a>
+                    </section>
+                  </aside>
+
+                  <p className="project-more-note">更多项目仍然在持续构建中</p>
                 </article>
               ))}
-              <aside className="work-aside">
-                <p className="aside-label">EXPLORING</p>
-                <ul>
-                  <li><span>AI Agent</span><i /></li>
-                  <li><span>Web3</span><i /></li>
-                  <li><span>Build in Public</span><i /></li>
-                  <li><span>AI Native</span><i /></li>
-                </ul>
-                <p className="aside-note">好的项目，不止有功能，也有被人理解与使用的理由。</p>
-              </aside>
             </div>
           </div>
         </section>
@@ -321,7 +378,7 @@ function App() {
             <p className="eyebrow">START A CONVERSATION</p>
             <h2>如果你也在做<br /><span>值得被讲述的产品。</span></h2>
             <a className="button button-primary" href="mailto:weiyuwu47@gmail.com">Say hello <ArrowUpRight /></a>
-            <p className="contact-detail"><a href="mailto:weiyuwu47@gmail.com">weiyuwu47@gmail.com</a><span>·</span><a href="https://x.com/YvonneXiaoyu" target="_blank" rel="noreferrer">X @YvonneXiaoyu</a><span>·</span><a href="https://xhslink.cn/m/4kQXDoukkpi" target="_blank" rel="noreferrer">小红书</a></p>
+            <p className="contact-detail"><a href="mailto:weiyuwu47@gmail.com">weiyuwu47@gmail.com</a><span>·</span><a href="https://x.com/YvonneXiaoyu" target="_blank" rel="noreferrer">X @YvonneXiaoyu</a><span>·</span><a href="https://xhslink.cn/m/4kQXDoukkpi" target="_blank" rel="noreferrer">小红书</a><span>·</span><span>微信：wuyvwei</span><span>·</span><a href="tel:+8613856030314">+86 13856030314</a></p>
           </div>
         </section>
       </main>
