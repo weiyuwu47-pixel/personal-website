@@ -7,9 +7,12 @@ const experiences = [
     period: '2026.04 — 至今',
     kind: 'AI PRODUCT + MEDIA',
     title: 'AI 产品相关经历 + 自媒体',
-    role: '0G Labs Developer Ecosystem · Loqua Product',
-    description: '从开发者视角体验 0G Labs 的 Storage、Compute、Chain 等核心模块，推进 Demo 开发、演示与迭代；同时为 Loqua 梳理 Agent-to-Agent 通信产品的定位与用户流程。持续通过 X 和小红书公开分享 AI Infra、AI Agent、Web3 的学习与实践。',
-    highlights: ['Demo 开发与演示', '产品定位与用户流程', 'Build in Public', '近 1000 位技术兴趣用户关注'],
+    details: [
+      { label: '0G Labs（区块链AI 基础设施平台）开发者关系：', text: '从开发者视角体验 Storage、Compute、Chain 等核心模块。进行 Demo 开发与演示，并整理开发流程、记录摩擦点、输出文档。后来把 demo 不断迭代成完整项目。' },
+      { label: '多次独立参加AI黑客松：', text: '发现用户需求，完成需求分析、产品定位和 MVP 拆解。通过结构化 vibe coding 快速搭建 Demo，以实际用户反馈验证产品假设。' },
+      '通过 X（推特）、小红书等平台公开分享自己在 AI 领域的学习和实践过程，通过收集数据和评论反馈来优化内容表达，截止 26 年 6 月底已累计吸引近 1000 技术兴趣用户关注。',
+    ],
+    highlights: ['文档能力', '产品设计', '快速搭建原型', '反馈驱动迭代'],
   },
   {
     period: '2024.04 — 2026.06',
@@ -252,7 +255,7 @@ function App() {
 
         <section id="experience" className="section experience-section">
           <div className="container">
-            <SectionHeading index="02" eyebrow="PATH / 经历" title="在实践中，持续校准方向。" body="从技术与金融科技产品，到海外业务与 AI 产品实践；每段经历都让我更靠近产品被看见、被理解、被持续验证的过程。" />
+            <SectionHeading index="02" eyebrow="PATH / 经历" title="工作和教育经历" />
             <div className="timeline" aria-label="工作和教育经历">
               {experiences.map((item, index) => (
                 <article className="timeline-item" key={item.kind}>
@@ -266,10 +269,14 @@ function App() {
                       </div>
                     </div>
                     <h3>{item.title}</h3>
-                    <p className="timeline-role">{item.role}</p>
+                    {item.role && <p className="timeline-role">{item.role}</p>}
                     {item.details ? (
                       <>
-                        <ul className="timeline-details">{item.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+                        <ul className="timeline-details">{item.details.map((detail) => (
+                          <li key={typeof detail === 'string' ? detail : detail.label}>
+                            {typeof detail === 'string' ? detail : <><strong>{detail.label}</strong>{detail.text}</>}
+                          </li>
+                        ))}</ul>
                         {item.result && <p className="timeline-result"><strong>成果：</strong>{item.result}</p>}
                       </>
                     ) : <p className="timeline-description">{item.description}</p>}

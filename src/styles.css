@@ -147,6 +147,7 @@ button { font: inherit; }
 .timeline-details { display: grid; gap: 9px; max-width: 630px; padding: 0; margin: 16px 0 13px; list-style: none; }
 .timeline-details li { position: relative; padding-left: 15px; color: #6d7d87; font-size: 12px; line-height: 1.85; }
 .timeline-details li::before { position: absolute; top: .8em; left: 2px; width: 4px; height: 4px; content: ''; border-radius: 50%; background: #62b7d8; }
+.timeline-details strong { color: #3b7189; font-weight: 800; }
 .timeline-result { max-width: 630px; margin: 0 0 15px; color: #5e7481; font-size: 12px; line-height: 1.85; }
 .timeline-result strong { color: #367d9c; }
 .timeline-highlights { display: flex; flex-wrap: wrap; gap: 7px; padding: 0; margin: 0; list-style: none; }
