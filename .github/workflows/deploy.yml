@@ -34,7 +34,10 @@ jobs:
         run: |
           set -euo pipefail
           test -f dist/index.html
-          test -f dist/Yvonne-Xiao-Resume.pdf
+          test -f dist/en/index.html
+          test -f "dist/肖雨-中文-CN.pdf"
+          test -f dist/YvonneXiao-CV-en.pdf
+          test -f dist/YvonneXiao-CV-en.docx
           test -f dist/yvonne-xiao-avatar.jpg
 
       - name: Install COSCLI
@@ -75,5 +78,18 @@ jobs:
             --fail-output-path "$ERROR_LOG_DIR"; then
             echo "::error::COS sync failed. Printing COSCLI error details (without credentials)."
             find "$ERROR_LOG_DIR" -type f -maxdepth 2 -exec sh -c 'echo "--- $1"; sed -n "1,160p" "$1"' sh {} \; 2>/dev/null || true
+            exit 1
+          fi
+
+          if ! "$RUNNER_TEMP/coscli" cp "$GITHUB_WORKSPACE/dist/en/index.html" "cos://yvonne-1458996122/en" \
+            --meta "Content-Type:text/html" \
+            --endpoint "cos.ap-singapore.myqcloud.com" \
+            --protocol https \
+            --secret-id "$TENCENT_SECRET_ID" \
+            --secret-key "$TENCENT_SECRET_KEY" \
+            --init-skip \
+            --disable-log \
+            --fail-output-path "$ERROR_LOG_DIR"; then
+            echo "::error::Unable to publish the direct /en entry."
             exit 1
           fi
