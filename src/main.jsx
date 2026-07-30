@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
@@ -137,6 +137,270 @@ const socialPlatforms = [
   },
 ]
 
+const englishExperiences = [
+  {
+    period: 'Apr 2026 — Present',
+    kind: 'AI PRODUCT + MEDIA',
+    title: 'AI Product Experience + Creator',
+    details: [
+      { label: 'Developer Relations at 0G Labs (Blockchain AI Infrastructure): ', text: 'Explored core Storage, Compute, and Chain modules from a developer perspective; built and presented demos, documented development flows and friction points, then iterated a demo into a complete project.' },
+      { label: 'Independent AI Hackathon Participant: ', text: 'Identified user needs, completed requirement analysis, product positioning, and MVP breakdowns, then rapidly built demos through structured vibe coding to validate product hypotheses with real user feedback.' },
+      'Shared AI learning and hands-on work publicly on X and Xiaohongshu. Used data and comment feedback to refine the content; by the end of June 2026, this had attracted nearly 1,000 technically curious followers.',
+    ],
+    highlights: ['Documentation', 'Product Design', 'Rapid Prototyping', 'Feedback-led Iteration'],
+  },
+  {
+    period: 'Apr 2024 — Jun 2026',
+    kind: 'OVERSEAS BUSINESS',
+    title: 'Head of Overseas Business',
+    role: 'Hefei Minjing Electronics Co., Ltd.',
+    details: [
+      'Business ownership: Led the end-to-end buildout of the factory’s export business. After studying the characteristics of electronic components, chose an independent-site SEO-led growth approach supported by social media operations.',
+      'Cross-functional coordination: Worked across marketing, production, R&D, and administration to connect the company website, social content, inquiry handling, overseas client visits, sampling, order delivery, and after-sales service.',
+      'Process design: Practiced SEO, social content operations, and overseas client communication firsthand, then distilled the work into reusable workflows.',
+    ],
+    result: 'Developed multiple overseas B2B clients from scratch. The channels built during the role continued to generate inquiries after departure and were handed over to the team.',
+    highlights: ['0-to-1 Business Buildout', 'Cross-functional Delivery', 'Reusable Workflows'],
+  },
+  {
+    period: 'Jul 2023 — Apr 2024',
+    kind: 'FINTECH PRODUCT',
+    title: 'Product Manager (Fintech)',
+    role: 'Zhongke Meiluo',
+    details: [
+      'Iterated the Anhui Agricultural Financing Guarantee System by researching guarantee workflows and user needs, translating complex business rules into requirements, feature design, and interaction logic.',
+      'Contributed to planning for financing guarantees and technology finance, conducting industry and competitor research and producing requirement analyses, product proposals, and market insights.',
+      'Coordinated business, engineering, and QA teams through clarification, development follow-up, testing, acceptance, and post-launch feedback to deliver features on schedule.',
+      'Maintained a 100% on-time requirement response rate throughout the role, with project delivery meeting expectations.',
+    ],
+    highlights: ['Requirements & Product Proposals', 'Business Rules to Product', 'Engineering & QA Collaboration', '100% Timely Response'],
+  },
+  {
+    period: 'Late 2022 / Late 2023',
+    kind: 'ENGINEERING INTERN',
+    title: 'Software Engineering Intern',
+    role: 'Hefei Zhandai Intelligent Technology · Shanghai Longcheer Technology',
+    description: 'Completed two software engineering internships during university, building a foundation in engineering collaboration and technical delivery.',
+    highlights: ['Software Practice', 'Engineering Collaboration', 'Technical Foundation'],
+  },
+  {
+    period: 'Sep 2019 — Jun 2023',
+    kind: 'EDUCATION',
+    title: 'Northeast Forestry University',
+    role: 'Computer Science and Technology · BSc',
+    description: 'Studied abroad at the University of Auckland in New Zealand during senior year.',
+    highlights: ['Computer Science', 'Study Abroad'],
+  },
+]
+
+const englishProjects = [
+  {
+    title: 'Fu Fuguan',
+    type: 'AI Agent Infrastructure',
+    description: 'Uses Injective blockchain technology to anchor and verify AI Agent decision-making, exploring a verification layer for financial-agent decisions.',
+    period: 'Apr 2026 — Jun 2026',
+    status: 'Demo available · Iterating',
+    contributions: [
+      {
+        icon: '◎',
+        title: 'Need Discovery & Validation: ',
+        text: 'Identified a recurring pain point: users trust an AI trading agent’s analysis but hesitate to use it when its decision process is opaque. Published the idea on X and gathered discussion feedback to validate its relevance among target users.',
+      },
+      {
+        icon: '⌘',
+        title: 'Product Design: ',
+        text: 'Defined the MVP and end-to-end flow: users enter a natural-language trading strategy, the agent reads market data and produces buy, sell, or hold guidance, while key decisions are recorded and anchored on Injective for later verification.',
+      },
+      {
+        icon: '</>',
+        title: 'Prototype Delivery: ',
+        text: 'Used a structured Vibe Coding workflow with plan.md, spec.md, task breakdowns, and specification checks to build, debug, and close the demo loop—from product concept to a runnable prototype.',
+      },
+      {
+        icon: '◌',
+        text: 'Shared the work in public and collected feedback on Xiaohongshu and X to guide iteration. The project has gained organic reach on both platforms.',
+      },
+    ],
+    tags: ['AI Agent', 'On-chain Proof', '0-to-1 Product', 'MVP Breakdown', 'Rapid Prototype', 'User Feedback'],
+    githubHref: 'https://github.com/weiyuwu47-pixel/AgentProof-Trading-Guardian-injective',
+    demoHref: 'https://agent-proof-trading-guardian-inject.vercel.app/',
+  },
+]
+
+const englishCoreCapabilities = [
+  {
+    symbol: '◇',
+    title: 'Product',
+    english: 'Product',
+    description: 'Turn business needs and user value into testable, viable product solutions.',
+    skills: ['User Research & Requirements', 'Product Design & Prototyping', 'Cross-functional Delivery', 'Data-led Iteration'],
+  },
+  {
+    symbol: '✎',
+    title: 'Content',
+    english: 'Content',
+    description: 'Build in public to get feedback early and iterate on both products and myself.',
+    skills: ['Explainer Writing', 'Talking-head Video & Basic Editing', 'Platform Growth Logic', 'English Presentations'],
+  },
+  {
+    symbol: '</>',
+    title: 'Technology',
+    english: 'Tech',
+    description: 'Understand AI’s technical boundaries and contribute meaningfully to technical solution discussions.',
+    skills: ['Software Development Foundation', 'Basic AI Agent Development', 'Structured Vibe Coding'],
+  },
+]
+
+const englishSocialPlatforms = [
+  {
+    key: 'x',
+    platform: 'X / Twitter',
+    handle: '@YvonneXiaoyu',
+    description: 'Sharing AI, Web3, job-search notes, and Build in Public work',
+    tags: ['Technical Content', 'Project Notes', 'Career Growth'],
+    href: 'https://x.com/YvonneXiaoyu',
+    visualLabel: '𝕏',
+  },
+  {
+    key: 'xiaohongshu',
+    platform: 'RED / Xiaohongshu',
+    handle: 'Yvonne Xiao (vibe coding edition)',
+    description: 'Sharing technical content, project notes, and career growth',
+    tags: ['Technical Content', 'Project Notes', 'Career Growth', 'Daily Life'],
+    href: 'https://xhslink.cn/m/4kQXDoukkpi',
+    visualLabel: 'RED',
+  },
+]
+
+const localizedCopy = {
+  zh: {
+    languageToggle: 'English',
+    navigationLabel: '主导航',
+    backToTop: '回到顶部',
+    openMenu: '打开导航',
+    closeMenu: '关闭导航',
+    nav: [['简介', '#about'], ['经历', '#experience'], ['作品', '#work']],
+    resume: '简历',
+    hero: {
+      greeting: '你好，我是',
+      name: '肖雨',
+      lead: '一个会做内容的产品经理',
+      description: '我相信产品不是做出来就结束，而是在用户反馈中不断打磨出来的。因此我习惯 Build in Public，通过公开分享和真实反馈持续优化方向。',
+      workAction: '查看作品',
+      resumeAction: '下载 PDF 简历',
+      portraitLabel: '肖雨个人头像',
+      portraitAlt: '肖雨的古风人物头像',
+      scrollLabel: '滚动到简介',
+    },
+    about: {
+      eyebrow: 'CORE CAPABILITIES / 能力矩阵',
+      title: '以产品思维为核心',
+      body: '连接用户需求、技术能力与内容表达，推动产品从想法走向落地。',
+      socialTitle: '社交媒体展示',
+      socialLink: '查看主页',
+    },
+    experience: {
+      eyebrow: 'PATH / 经历',
+      title: '工作和教育经历',
+      leaveAction: '为什么离开？',
+      resultLabel: '成果：',
+    },
+    work: {
+      eyebrow: 'SELECTED / 作品',
+      title: '我的项目',
+      time: '时间',
+      status: '项目状态',
+      process: '项目过程与贡献',
+      tags: '关键标签',
+      links: '项目链接',
+      github: '查看 GitHub 仓库',
+      demo: '项目 Demo 演示',
+      resources: '项目资源',
+      more: '更多项目仍然在持续构建中',
+    },
+    contact: {
+      first: '如果你也在做',
+      second: '值得被讲述的产品。',
+      wechat: '微信：wuyvwei',
+      xiaohongshu: '小红书',
+      backToTop: '回到顶部 ↑',
+    },
+    departure: {
+      title: '为什么离开？',
+      close: '关闭弹窗',
+      paragraphs: [
+        '最开始是亲戚邀请：“你留过学的能不能帮我把工厂外贸业务做起来”。我很渴望有机会能完全主导一件事，欣然答应。',
+        '我来这工厂之前就知道这是我职业生涯的插曲，不是长期发展方向，从没想过在这久留。',
+        '在从 0 到 1 把业务跑起来之后就功成身退，全职学习 AI。亲戚和家人也很支持我的发展。',
+      ],
+      confirm: '知道了',
+    },
+  },
+  en: {
+    languageToggle: '中文简体',
+    navigationLabel: 'Main navigation',
+    backToTop: 'Back to top',
+    openMenu: 'Open navigation',
+    closeMenu: 'Close navigation',
+    nav: [['About', '#about'], ['Experience', '#experience'], ['Work', '#work']],
+    resume: 'Résumé',
+    hero: {
+      greeting: 'Hello, I’m',
+      name: 'Yvonne',
+      lead: 'A product manager who creates content',
+      description: 'I believe a product is not finished when it ships—it is shaped continuously through user feedback. That is why I build in public: sharing openly and using real feedback to refine direction.',
+      workAction: 'Explore work',
+      resumeAction: 'Download résumé',
+      portraitLabel: 'Yvonne Xiao portrait',
+      portraitAlt: 'Yvonne Xiao portrait illustration',
+      scrollLabel: 'Scroll to about',
+    },
+    about: {
+      eyebrow: 'CORE CAPABILITIES',
+      title: 'Product thinking at the core',
+      body: 'Connecting user needs, technical understanding, and clear content to turn ideas into products.',
+      socialTitle: 'Social presence',
+      socialLink: 'Visit profile',
+    },
+    experience: {
+      eyebrow: 'PATH / EXPERIENCE',
+      title: 'Work & education',
+      leaveAction: 'Why I left',
+      resultLabel: 'Outcome: ',
+    },
+    work: {
+      eyebrow: 'SELECTED / WORK',
+      title: 'My projects',
+      time: 'Timeline',
+      status: 'Status',
+      process: 'Process & contribution',
+      tags: 'Key tags',
+      links: 'Project links',
+      github: 'View GitHub repository',
+      demo: 'View project demo',
+      resources: 'Project resources',
+      more: 'More projects are in progress',
+    },
+    contact: {
+      first: 'If you are also building',
+      second: 'products worth telling stories about.',
+      wechat: 'WeChat: wuyvwei',
+      xiaohongshu: 'RED / Xiaohongshu',
+      backToTop: 'Back to top ↑',
+    },
+    departure: {
+      title: 'Why I left',
+      close: 'Close dialog',
+      paragraphs: [
+        'A relative first asked whether I could help build the factory’s export business because I had studied abroad. I was eager for the chance to own something end to end, so I gladly accepted.',
+        'Before joining, I knew this would be an interlude in my career rather than a long-term direction. I never planned to stay indefinitely.',
+        'Once the business was running from 0 to 1, I stepped away to study AI full-time. My relative and family have been very supportive of that decision.',
+      ],
+      confirm: 'Got it',
+    },
+  },
+}
+
 function ArrowUpRight({ className = '' }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -169,33 +433,45 @@ function SectionHeading({ eyebrow, title, body, index }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [departureModalOpen, setDepartureModalOpen] = useState(false)
-  const navItems = [
-    ['简介', '#about'],
-    ['经历', '#experience'],
-    ['作品', '#work'],
-  ]
+  const [language, setLanguage] = useState('zh')
+  const copy = localizedCopy[language]
+  const displayedExperiences = language === 'en' ? englishExperiences : experiences
+  const displayedProjects = language === 'en' ? englishProjects : projects
+  const displayedCapabilities = language === 'en' ? englishCoreCapabilities : coreCapabilities
+  const displayedSocialPlatforms = language === 'en' ? englishSocialPlatforms : socialPlatforms
+  const navItems = copy.nav
+
+  useEffect(() => {
+    document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
+  }, [language])
 
   const closeMenu = () => setMenuOpen(false)
   const closeDepartureModal = () => setDepartureModalOpen(false)
+  const switchLanguage = () => {
+    const nextLanguage = language === 'zh' ? 'en' : 'zh'
+    setLanguage(nextLanguage)
+    setMenuOpen(false)
+  }
 
   return (
     <div className="site-shell">
       <header className="topbar">
-        <nav className="nav-wrap" aria-label="主导航">
-          <a className="wordmark" href="#top" onClick={closeMenu} aria-label="回到顶部">
+        <nav className="nav-wrap" aria-label={copy.navigationLabel}>
+          <a className="wordmark" href="#top" onClick={closeMenu} aria-label={copy.backToTop}>
             <span className="wordmark-mark">YX</span>
             <span>Yvonne Xiao</span>
           </a>
 
           <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="nav-links" onClick={() => setMenuOpen(!menuOpen)}>
-            <span className="sr-only">{menuOpen ? '关闭' : '打开'}导航</span>
+            <span className="sr-only">{menuOpen ? copy.closeMenu : copy.openMenu}</span>
             <MenuIcon open={menuOpen} />
           </button>
 
           <div id="nav-links" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
             {navItems.map(([label, href]) => <a href={href} onClick={closeMenu} key={href}>{label}</a>)}
+            <button className="language-toggle" type="button" onClick={switchLanguage} aria-label={copy.languageToggle}>{copy.languageToggle}</button>
             <a className="nav-resume" href="/Yvonne-Xiao-Resume.pdf" download onClick={closeMenu}>
-              简历 <ArrowUpRight />
+              {copy.resume} <ArrowUpRight />
             </a>
           </div>
         </nav>
@@ -209,36 +485,36 @@ function App() {
           <div className="container hero-grid">
             <div className="hero-copy">
               <div className="availability"><span /> OPEN TO CONNECTIONS · 2026</div>
-              <p className="hero-kicker">你好，我是</p>
-              <h1 id="hero-title"><span>肖雨</span><em>Yvonne Xiao</em></h1>
-              <p className="hero-lede">一个会做内容的产品经理</p>
-              <p className="hero-description">我相信产品不是做出来就结束，而是在用户反馈中不断打磨出来的。因此我习惯 Build in Public，通过公开分享和真实反馈持续优化方向。</p>
+              <p className="hero-kicker">{copy.hero.greeting}</p>
+              <h1 id="hero-title"><span>{copy.hero.name}</span><em>Yvonne Xiao</em></h1>
+              <p className="hero-lede">{copy.hero.lead}</p>
+              <p className="hero-description">{copy.hero.description}</p>
               <div className="hero-actions">
-                <a className="button button-primary" href="#work">查看作品 <ArrowUpRight /></a>
-                <a className="button button-quiet" href="/Yvonne-Xiao-Resume.pdf" download>下载 PDF 简历 <span className="download-arrow">↓</span></a>
+                <a className="button button-primary" href="#work">{copy.hero.workAction} <ArrowUpRight /></a>
+                <a className="button button-quiet" href="/Yvonne-Xiao-Resume.pdf" download>{copy.hero.resumeAction} <span className="download-arrow">↓</span></a>
               </div>
             </div>
-            <div className="portrait-panel" aria-label="肖雨个人头像">
+            <div className="portrait-panel" aria-label={copy.hero.portraitLabel}>
               <div className="portrait-orbit orbit-one" />
               <div className="portrait-orbit orbit-two" />
               <div className="portrait-card">
                 <div className="portrait-topline"><span>PERSONAL / 01</span><span>SHANGHAI</span></div>
-                <img className="portrait-image" src="/yvonne-xiao-avatar.jpg" alt="肖雨的古风人物头像" />
+                <img className="portrait-image" src="/yvonne-xiao-avatar.jpg" alt={copy.hero.portraitAlt} />
                 <div className="portrait-caption"><span>Content-led</span><span>Product-minded</span></div>
               </div>
               <p className="portrait-note">BUILDING AT<br /><strong>THE HUMAN EDGE</strong></p>
             </div>
           </div>
-          <a className="scroll-cue" href="#about" aria-label="滚动到简介"><span>SCROLL TO DISCOVER</span><i /></a>
+          <a className="scroll-cue" href="#about" aria-label={copy.hero.scrollLabel}><span>SCROLL TO DISCOVER</span><i /></a>
         </section>
 
         <section id="about" className="section about-section">
           <div className="container">
-            <SectionHeading index="01" eyebrow="CORE CAPABILITIES / 能力矩阵" title="以产品思维为核心" body="连接用户需求、技术能力与内容表达，推动产品从想法走向落地。" />
+            <SectionHeading index="01" eyebrow={copy.about.eyebrow} title={copy.about.title} body={copy.about.body} />
             <div className="about-capability-grid">
-              {coreCapabilities.map((capability) => (
+              {displayedCapabilities.map((capability) => (
                 <article className="capability-card" key={capability.title}>
-                  <div className={`capability-icon capability-icon-${capability.title === '技术' ? 'code' : 'default'}`}>{capability.symbol}</div>
+                  <div className={`capability-icon capability-icon-${capability.symbol === '</>' ? 'code' : 'default'}`}>{capability.symbol}</div>
                   <div className="capability-copy">
                     <h3>{capability.title} <span>{capability.english}</span></h3>
                     <p>{capability.description}</p>
@@ -251,11 +527,11 @@ function App() {
             </div>
             <section className="social-showcase" aria-labelledby="social-title">
               <div className="social-showcase-heading">
-                <div><span aria-hidden="true" /> <h3 id="social-title">社交媒体展示</h3></div>
+                <div><span aria-hidden="true" /> <h3 id="social-title">{copy.about.socialTitle}</h3></div>
                 <p>Build in Public</p>
               </div>
               <div className="social-grid">
-                {socialPlatforms.map((platform) => (
+                {displayedSocialPlatforms.map((platform) => (
                   <article className={`social-card social-card-${platform.key}`} key={platform.key}>
                     <div className="social-visual" aria-hidden="true">
                       <span className="social-visual-mark">{platform.visualLabel}</span>
@@ -268,7 +544,7 @@ function App() {
                       <h4>{platform.handle}</h4>
                       <p className="social-description">{platform.description}</p>
                       <div className="social-tags">{platform.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                      <a href={platform.href} target="_blank" rel="noreferrer" className="social-link">查看主页 <ArrowUpRight /></a>
+                      <a href={platform.href} target="_blank" rel="noreferrer" className="social-link">{copy.about.socialLink} <ArrowUpRight /></a>
                     </div>
                   </article>
                 ))}
@@ -279,16 +555,16 @@ function App() {
 
         <section id="experience" className="section experience-section">
           <div className="container">
-            <SectionHeading index="02" eyebrow="PATH / 经历" title="工作和教育经历" />
-            <div className="timeline" aria-label="工作和教育经历">
-              {experiences.map((item, index) => (
+            <SectionHeading index="02" eyebrow={copy.experience.eyebrow} title={copy.experience.title} />
+            <div className="timeline" aria-label={copy.experience.title}>
+              {displayedExperiences.map((item, index) => (
                 <article className="timeline-item" key={item.kind}>
                   <div className="timeline-meta"><span className="timeline-dot" /><span className="timeline-period">{item.period}</span></div>
                   <div className="timeline-card">
                     <div className="timeline-card-top">
                       <span className="pill">{item.kind}</span>
                       <div className="timeline-card-actions">
-                        {item.kind === 'OVERSEAS BUSINESS' && <button className="timeline-note-trigger" type="button" onClick={() => setDepartureModalOpen(true)}>为什么离开？</button>}
+                        {item.kind === 'OVERSEAS BUSINESS' && <button className="timeline-note-trigger" type="button" onClick={() => setDepartureModalOpen(true)}>{copy.experience.leaveAction}</button>}
                         <span className="timeline-number">0{index + 1}</span>
                       </div>
                     </div>
@@ -301,7 +577,7 @@ function App() {
                             {typeof detail === 'string' ? detail : <><strong>{detail.label}</strong>{detail.text}</>}
                           </li>
                         ))}</ul>
-                        {item.result && <p className="timeline-result"><strong>成果：</strong>{item.result}</p>}
+                        {item.result && <p className="timeline-result"><strong>{copy.experience.resultLabel}</strong>{item.result}</p>}
                       </>
                     ) : <p className="timeline-description">{item.description}</p>}
                     <ul className="timeline-highlights">{item.highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}</ul>
@@ -314,9 +590,9 @@ function App() {
 
         <section id="work" className="section work-section">
           <div className="container">
-            <SectionHeading index="03" eyebrow="SELECTED / 作品" title="我的项目" />
+            <SectionHeading index="03" eyebrow={copy.work.eyebrow} title={copy.work.title} />
             <div className="project-showcase">
-              {projects.map((project) => (
+              {displayedProjects.map((project) => (
                 <article className="project-showcase-card" key={project.title}>
                   <section className="project-overview" aria-labelledby={`project-title-${project.title}`}>
                     <div className="project-identity">
@@ -331,18 +607,18 @@ function App() {
                     </div>
                     <dl className="project-meta-list">
                       <div>
-                        <dt><span className="project-meta-icon" aria-hidden="true">□</span>时间</dt>
+                        <dt><span className="project-meta-icon" aria-hidden="true">□</span>{copy.work.time}</dt>
                         <dd>{project.period}</dd>
                       </div>
                       <div>
-                        <dt><span className="project-meta-icon" aria-hidden="true">↗</span>项目状态</dt>
+                        <dt><span className="project-meta-icon" aria-hidden="true">↗</span>{copy.work.status}</dt>
                         <dd>{project.status}</dd>
                       </div>
                     </dl>
                   </section>
 
                   <section className="project-contributions" aria-labelledby={`project-process-${project.title}`}>
-                    <h4 id={`project-process-${project.title}`}>项目过程与贡献</h4>
+                    <h4 id={`project-process-${project.title}`}>{copy.work.process}</h4>
                     <ol>
                       {project.contributions.map((contribution, contributionIndex) => (
                         <li className={contribution.title ? '' : 'project-contribution-plain'} key={`${project.title}-${contributionIndex}`}>
@@ -353,19 +629,19 @@ function App() {
                     </ol>
                   </section>
 
-                  <aside className="project-resources" aria-label={`${project.title}项目资源`}>
+                  <aside className="project-resources" aria-label={`${project.title} ${copy.work.resources}`}>
                     <section className="project-tags" aria-labelledby={`project-tags-${project.title}`}>
-                      <h4 id={`project-tags-${project.title}`}>关键标签</h4>
+                      <h4 id={`project-tags-${project.title}`}>{copy.work.tags}</h4>
                       <div>{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                     </section>
                     <section className="project-links" aria-labelledby={`project-links-${project.title}`}>
-                      <h4 id={`project-links-${project.title}`}>项目链接</h4>
-                      <a href={project.githubHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">GH</span>查看 GitHub 仓库 <ArrowUpRight /></a>
-                      <a href={project.demoHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">↗</span>项目 Demo 演示 <ArrowUpRight /></a>
+                      <h4 id={`project-links-${project.title}`}>{copy.work.links}</h4>
+                      <a href={project.githubHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">GH</span>{copy.work.github} <ArrowUpRight /></a>
+                      <a href={project.demoHref} target="_blank" rel="noreferrer"><span className="project-link-icon" aria-hidden="true">↗</span>{copy.work.demo} <ArrowUpRight /></a>
                     </section>
                   </aside>
 
-                  <p className="project-more-note">更多项目仍然在持续构建中</p>
+                  <p className="project-more-note">{copy.work.more}</p>
                 </article>
               ))}
             </div>
@@ -376,9 +652,9 @@ function App() {
           <div className="container contact-card">
             <div className="contact-orbit" />
             <p className="eyebrow">START A CONVERSATION</p>
-            <h2>如果你也在做<br /><span>值得被讲述的产品。</span></h2>
+            <h2>{copy.contact.first}<br /><span>{copy.contact.second}</span></h2>
             <a className="button button-primary" href="mailto:weiyuwu47@gmail.com">Say hello <ArrowUpRight /></a>
-            <p className="contact-detail"><a href="mailto:weiyuwu47@gmail.com">weiyuwu47@gmail.com</a><span>·</span><a href="https://x.com/YvonneXiaoyu" target="_blank" rel="noreferrer">X @YvonneXiaoyu</a><span>·</span><a href="https://xhslink.cn/m/4kQXDoukkpi" target="_blank" rel="noreferrer">小红书</a><span>·</span><span>微信：wuyvwei</span><span>·</span><a href="tel:+8613856030314">+86 13856030314</a></p>
+            <p className="contact-detail"><a href="mailto:weiyuwu47@gmail.com">weiyuwu47@gmail.com</a><span>·</span><a href="https://x.com/YvonneXiaoyu" target="_blank" rel="noreferrer">X @YvonneXiaoyu</a><span>·</span><a href="https://xhslink.cn/m/4kQXDoukkpi" target="_blank" rel="noreferrer">{copy.contact.xiaohongshu}</a><span>·</span><span>{copy.contact.wechat}</span><span>·</span><a href="tel:+8613856030314">+86 13856030314</a></p>
           </div>
         </section>
       </main>
@@ -386,21 +662,19 @@ function App() {
       {departureModalOpen && (
         <div className="modal-backdrop" role="presentation" onClick={closeDepartureModal}>
           <section className="departure-modal" role="dialog" aria-modal="true" aria-labelledby="departure-title" onClick={(event) => event.stopPropagation()}>
-            <button className="modal-close" type="button" onClick={closeDepartureModal} aria-label="关闭弹窗">×</button>
+            <button className="modal-close" type="button" onClick={closeDepartureModal} aria-label={copy.departure.close}>×</button>
             <p className="eyebrow">A NOTE ON MY PATH</p>
-            <h2 id="departure-title">为什么离开？</h2>
+            <h2 id="departure-title">{copy.departure.title}</h2>
             <div className="departure-modal-copy">
-              <p>最开始是亲戚邀请：“你留过学的能不能帮我把工厂外贸业务做起来”。我很渴望有机会能完全主导一件事，欣然答应。</p>
-              <p>我来这工厂之前就知道这是我职业生涯的插曲，不是长期发展方向，从没想过在这久留。</p>
-              <p>在从 0 到 1 把业务跑起来之后就功成身退，全职学习 AI。亲戚和家人也很支持我的发展。</p>
+              {copy.departure.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
-            <button className="button button-primary modal-confirm" type="button" onClick={closeDepartureModal}>知道了</button>
+            <button className="button button-primary modal-confirm" type="button" onClick={closeDepartureModal}>{copy.departure.confirm}</button>
           </section>
         </div>
       )}
 
       <footer className="footer">
-        <div className="container footer-inner"><span>© {new Date().getFullYear()} Yvonne Xiao</span><span>Built with intent &amp; curiosity.</span><a href="#top">Back to top ↑</a></div>
+        <div className="container footer-inner"><span>© {new Date().getFullYear()} Yvonne Xiao</span><span>Built with intent &amp; curiosity.</span><a href="#top">{copy.contact.backToTop}</a></div>
       </footer>
     </div>
   )
