@@ -143,7 +143,7 @@ const englishExperiences = [
     kind: 'AI PRODUCT + MEDIA',
     title: 'AI Product Experience + Creator',
     details: [
-      { label: 'Developer Relations at 0G Labs (Blockchain AI Infrastructure): ', text: 'Explored core Storage, Compute, and Chain modules from a developer perspective; built and presented demos, documented development flows and friction points, then iterated a demo into a complete project.' },
+      { label: '0G Labs — Developer Ecosystem Contributor: ', text: 'Explored core Storage, Compute, and Chain modules from a developer perspective; built and presented demos, documented development flows and friction points, then iterated a demo into a complete project.' },
       { label: 'Independent AI Hackathon Participant: ', text: 'Identified user needs, completed requirement analysis, product positioning, and MVP breakdowns, then rapidly built demos through structured vibe coding to validate product hypotheses with real user feedback.' },
       'Shared AI learning and hands-on work publicly on X and Xiaohongshu. Used data and comment feedback to refine the content; by the end of June 2026, this had attracted nearly 1,000 technically curious followers.',
     ],
@@ -195,7 +195,7 @@ const englishExperiences = [
 
 const englishProjects = [
   {
-    title: 'Fu Fuguan',
+    title: 'AgentProof',
     type: 'AI Agent Infrastructure',
     description: 'Uses Injective blockchain technology to anchor and verify AI Agent decision-making, exploring a verification layer for financial-agent decisions.',
     period: 'Apr 2026 — Jun 2026',
@@ -281,6 +281,7 @@ const localizedCopy = {
     closeMenu: '关闭导航',
     nav: [['简介', '#about'], ['经历', '#experience'], ['作品', '#work']],
     resume: '简历',
+    resumeHref: '/肖雨-中文-CN.pdf',
     hero: {
       greeting: '你好，我是',
       name: '肖雨',
@@ -344,6 +345,7 @@ const localizedCopy = {
     closeMenu: 'Close navigation',
     nav: [['About', '#about'], ['Experience', '#experience'], ['Work', '#work']],
     resume: 'Résumé',
+    resumeHref: '/YvonneXiao-CV-en.pdf',
     hero: {
       greeting: 'Hello, I’m',
       name: 'Yvonne',
@@ -433,7 +435,7 @@ function SectionHeading({ eyebrow, title, body, index }) {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [departureModalOpen, setDepartureModalOpen] = useState(false)
-  const [language, setLanguage] = useState('zh')
+  const [language, setLanguage] = useState(() => window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'zh')
   const copy = localizedCopy[language]
   const displayedExperiences = language === 'en' ? englishExperiences : experiences
   const displayedProjects = language === 'en' ? englishProjects : projects
@@ -445,10 +447,18 @@ function App() {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en'
   }, [language])
 
+  useEffect(() => {
+    const syncLanguageWithPath = () => setLanguage(window.location.pathname === '/en' || window.location.pathname.startsWith('/en/') ? 'en' : 'zh')
+    window.addEventListener('popstate', syncLanguageWithPath)
+    return () => window.removeEventListener('popstate', syncLanguageWithPath)
+  }, [])
+
   const closeMenu = () => setMenuOpen(false)
   const closeDepartureModal = () => setDepartureModalOpen(false)
   const switchLanguage = () => {
     const nextLanguage = language === 'zh' ? 'en' : 'zh'
+    const nextPath = nextLanguage === 'en' ? '/en' : '/'
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath)
     setLanguage(nextLanguage)
     setMenuOpen(false)
   }
@@ -470,7 +480,7 @@ function App() {
           <div id="nav-links" className={`nav-links ${menuOpen ? 'is-open' : ''}`}>
             {navItems.map(([label, href]) => <a href={href} onClick={closeMenu} key={href}>{label}</a>)}
             <button className="language-toggle" type="button" onClick={switchLanguage} aria-label={copy.languageToggle}>{copy.languageToggle}</button>
-            <a className="nav-resume" href="/Yvonne-Xiao-Resume.pdf" download onClick={closeMenu}>
+            <a className="nav-resume" href={copy.resumeHref} download onClick={closeMenu}>
               {copy.resume} <ArrowUpRight />
             </a>
           </div>
@@ -491,7 +501,7 @@ function App() {
               <p className="hero-description">{copy.hero.description}</p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#work">{copy.hero.workAction} <ArrowUpRight /></a>
-                <a className="button button-quiet" href="/Yvonne-Xiao-Resume.pdf" download>{copy.hero.resumeAction} <span className="download-arrow">↓</span></a>
+                <a className="button button-quiet" href={copy.resumeHref} download>{copy.hero.resumeAction} <span className="download-arrow">↓</span></a>
               </div>
             </div>
             <div className="portrait-panel" aria-label={copy.hero.portraitLabel}>
