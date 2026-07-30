@@ -153,11 +153,11 @@ const englishExperiences = [
     period: 'Apr 2024 — Jun 2026',
     kind: 'OVERSEAS BUSINESS',
     title: 'Head of Overseas Business',
-    role: 'Hefei Minjing Electronics Co., Ltd.',
+    role: 'Hefei Minsing Automotive Electronic Co., Ltd.',
     details: [
-      'Business ownership: Led the end-to-end buildout of the factory’s export business. After studying the characteristics of electronic components, chose an independent-site SEO-led growth approach supported by social media operations.',
-      'Cross-functional coordination: Worked across marketing, production, R&D, and administration to connect the company website, social content, inquiry handling, overseas client visits, sampling, order delivery, and after-sales service.',
-      'Process design: Practiced SEO, social content operations, and overseas client communication firsthand, then distilled the work into reusable workflows.',
+      { label: 'Business Ownership: ', text: 'Led the end-to-end buildout of the factory’s export business. After studying the characteristics of electronic components, chose an independent-site SEO-led growth approach supported by social media operations.' },
+      { label: 'Cross-functional Coordination: ', text: 'Worked across marketing, production, R&D, and administration to connect the company website, social content, inquiry handling, overseas client visits, sampling, order delivery, and after-sales service.' },
+      { label: 'Process Design: ', text: 'Practiced SEO, social content operations, and overseas client communication firsthand, then distilled the work into reusable workflows.' },
     ],
     result: 'Developed multiple overseas B2B clients from scratch. The channels built during the role continued to generate inquiries after departure and were handed over to the team.',
     highlights: ['0-to-1 Business Buildout', 'Cross-functional Delivery', 'Reusable Workflows'],
@@ -360,7 +360,7 @@ const localizedCopy = {
     about: {
       eyebrow: 'CORE CAPABILITIES',
       title: 'Product thinking at the core',
-      body: 'Connecting user needs, technical understanding, and clear content to turn ideas into products.',
+      body: 'Turning user needs into clear product decisions—and ideas into working products.',
       socialTitle: 'Social presence',
       socialLink: 'Visit profile',
     },
@@ -526,7 +526,7 @@ function App() {
                 <article className="capability-card" key={capability.title}>
                   <div className={`capability-icon capability-icon-${capability.symbol === '</>' ? 'code' : 'default'}`}>{capability.symbol}</div>
                   <div className="capability-copy">
-                    <h3>{capability.title} <span>{capability.english}</span></h3>
+                    <h3>{capability.title}{language === 'zh' && <span>{capability.english}</span>}</h3>
                     <p>{capability.description}</p>
                   </div>
                   <ul className="capability-skills">
